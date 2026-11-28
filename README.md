@@ -33,3 +33,24 @@ Organizado o layout para facilitar a navegação pelo sistema
 ### Imagens dos produtos
 Temos asimagens dos doces na pasta fotos
 Imagens reservadas para utilização na página de produtos
+
+
+## CRUD de Produtos
+
+Foi feito o CRUD dps produtos da Analu Doceria utilizando PHP, PDO, MySQL e Bootstrap
+
+### Funcionalidades implementadas
+- Listagem dos produtos cadastrados
+- Exibição de fotos, preços e categorias
+- Agora a gente pode cadastrar novos produtos
+- Podemos editar as informações dos produtos tambiem
+- Podemos excluir produtos
+- Validação dos campos obrigatórios
+- Proteção contra exclusão de produtos vinculados a pedidos
+- Utilização de consultas preparadas com PDO
+
+### Arquivos criados
+- 'produtos.php'
+- 'cadastrar_produto.php'
+- 'editar_produto.php'
+- 'excluir_produto.php'
