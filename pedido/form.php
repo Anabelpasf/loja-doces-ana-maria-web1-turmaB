@@ -12,6 +12,15 @@ $data = date("Y-m-d");
 $erro = "";
 
 // Modo edição: carrega os dados do pedido
+$quantidades = [];
+$erro = "";
+
+// Listas usadas nos selects e na tabela de produtos
+$clientes = $pdo->query("SELECT id_cliente, nome_cliente FROM clientes ORDER BY nome_cliente")->fetchAll();
+$formas = $pdo->query("SELECT id_forma_pagamento, nome FROM formaPagamento ORDER BY nome")->fetchAll();
+$produtos = $pdo->query("SELECT id_produto, nome, preco FROM produtos ORDER BY nome")->fetchAll();
+
+// Modo edição: carrega o pedido e as quantidades dos itens
 if ($id > 0 && $_SERVER["REQUEST_METHOD"] != "POST") {
     $stmt = $pdo->prepare("SELECT * FROM pedidos WHERE id_pedido = ?");
     $stmt->execute([$id]);
@@ -25,6 +34,12 @@ if ($id > 0 && $_SERVER["REQUEST_METHOD"] != "POST") {
     $idCliente = (int) $pedido["id_cliente"];
     $idForma = (int) $pedido["id_forma_pagamento"];
     $data = $pedido["data_pedido"];
+
+    $stmt = $pdo->prepare("SELECT id_produto, quantidade FROM pedidosProdutos WHERE id_pedido = ?");
+    $stmt->execute([$id]);
+    foreach ($stmt->fetchAll() as $item) {
+        $quantidades[$item["id_produto"]] = $item["quantidade"];
+    }
 }
 
 // Envio do formulário
@@ -32,6 +47,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $idCliente = (int) $_POST["id_cliente"];
     $idForma = (int) $_POST["id_forma_pagamento"];
     $data = trim($_POST["data_pedido"]);
+
+    // Guarda só as quantidades maiores que zero
+    if (isset($_POST["quantidade"]) && is_array($_POST["quantidade"])) {
+        foreach ($_POST["quantidade"] as $idProduto => $qtd) {
+            $qtd = (int) $qtd;
+            if ($qtd > 0) {
+                $quantidades[(int) $idProduto] = $qtd;
+            }
+        }
+    }
+
+    // O total é calculado aqui, com o preço que está no banco
+    $itens = [];
+    $total = 0;
+    foreach ($produtos as $p) {
+        $idProduto = (int) $p["id_produto"];
+        if (isset($quantidades[$idProduto])) {
+            $itens[] = ["id" => $idProduto, "quantidade" => $quantidades[$idProduto]];
+            $total = $total + $p["preco"] * $quantidades[$idProduto];
+        }
+    }
 
     $dataValida = DateTime::createFromFormat("Y-m-d", $data);
 
@@ -66,6 +102,57 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 $clientes = $pdo->query("SELECT id_cliente, nome_cliente FROM clientes ORDER BY nome_cliente")->fetchAll();
 $formas = $pdo->query("SELECT id_forma_pagamento, nome FROM formaPagamento ORDER BY nome")->fetchAll();
+
+    elseif (count($itens) == 0) {
+        $erro = "Informe a quantidade de pelo menos um produto.";
+    }
+
+    if ($erro == "") {
+        try {
+            $pdo->beginTransaction();
+
+            $valor = number_format($total, 2, ".", "");
+            $idPedido = $id;
+
+            if ($id > 0) {
+                $stmt = $pdo->prepare(
+                    "UPDATE pedidos
+                     SET data_pedido = ?, valor_pedido = ?, id_cliente = ?, id_forma_pagamento = ?
+                     WHERE id_pedido = ?"
+                );
+                $stmt->execute([$data, $valor, $idCliente, $idForma, $id]);
+
+                // Na edição, apaga os itens antigos e grava os novos
+                $stmt = $pdo->prepare("DELETE FROM pedidosProdutos WHERE id_pedido = ?");
+                $stmt->execute([$id]);
+            } else {
+                $stmt = $pdo->prepare(
+                    "INSERT INTO pedidos (data_pedido, valor_pedido, id_cliente, id_forma_pagamento)
+                     VALUES (?, ?, ?, ?)"
+                );
+                $stmt->execute([$data, $valor, $idCliente, $idForma]);
+                $idPedido = $pdo->lastInsertId();
+            }
+
+            $stmt = $pdo->prepare(
+                "INSERT INTO pedidosProdutos (id_pedido, id_produto, quantidade) VALUES (?, ?, ?)"
+            );
+            foreach ($itens as $item) {
+                $stmt->execute([$idPedido, $item["id"], $item["quantidade"]]);
+            }
+
+            $pdo->commit();
+
+            header("Location: pedido.php?salvo=1");
+            exit;
+        } catch (PDOException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $erro = "Não foi possível salvar o pedido.";
+        }
+    }
+}
 
 include "../inclouds/cabecalho.php";
 ?>
@@ -113,8 +200,67 @@ include "../inclouds/cabecalho.php";
         </select>
     </div>
 
+    <h5 class="mt-4">Produtos</h5>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Preço</th>
+                    <th style="width: 120px;">Quantidade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($produtos as $p) { ?>
+                    <?php
+                    $qtd = 0;
+                    if (isset($quantidades[$p["id_produto"]])) {
+                        $qtd = $quantidades[$p["id_produto"]];
+                    }
+                    ?>
+                    <tr>
+                        <td><?php echo h($p["nome"]); ?></td>
+                        <td><?php echo dinheiro($p["preco"]); ?></td>
+                        <td>
+                            <input type="number" min="0" max="999"
+                                   class="form-control form-control-sm qtd"
+                                   name="quantidade[<?php echo $p["id_produto"]; ?>]"
+                                   data-preco="<?php echo $p["preco"]; ?>"
+                                   value="<?php echo $qtd; ?>">
+                        </td>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="fs-5">Total: <strong id="total">R$ 0,00</strong></p>
+
     <button type="submit" class="btn btn-danger">Salvar</button>
     <a href="pedido.php" class="btn btn-outline-secondary">Cancelar</a>
 </form>
+
+<script>
+    // Mostra o total na tela enquanto as quantidades mudam
+    var campos = document.querySelectorAll(".qtd");
+    var totalTela = document.getElementById("total");
+
+    function calcularTotal() {
+        var total = 0;
+        for (var i = 0; i < campos.length; i++) {
+            var qtd = parseInt(campos[i].value);
+            if (isNaN(qtd) || qtd < 0) {
+                qtd = 0;
+            }
+            total = total + qtd * parseFloat(campos[i].dataset.preco);
+        }
+        totalTela.textContent = "R$ " + total.toFixed(2).replace(".", ",");
+    }
+
+    for (var i = 0; i < campos.length; i++) {
+        campos[i].addEventListener("input", calcularTotal);
+    }
+    calcularTotal();
+</script>
 
 <?php include "../inclouds/rodape.php"; ?>

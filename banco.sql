@@ -32,6 +32,7 @@ CREATE TABLE formaPagamento (
 CREATE TABLE pedidos (
     id_pedido INT AUTO_INCREMENT PRIMARY KEY,
     data_pedido DATE NOT NULL,
+    valor_pedido DECIMAL(10,2) NOT NULL DEFAULT 0,
     id_cliente INT,
     id_forma_pagamento INT,
     FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
@@ -108,6 +109,22 @@ INSERT INTO pedidos (data_pedido, id_cliente, id_forma_pagamento) VALUES
 ('2026-06-12', 12, 2),
 ('2026-06-13', 13, 3),
 ('2026-06-14', 14, 1);
+INSERT INTO pedidos (data_pedido, valor_pedido, id_cliente, id_forma_pagamento) VALUES
+('2026-06-01', 150.50, 1, 1),
+('2026-06-02', 89.90, 2, 4),
+('2026-06-03', 230.00, 3, 1),
+('2026-06-04', 45.00, 4, 3),
+('2026-06-05', 120.75, 5, 4),
+('2026-06-06', 310.00, 6, 1),
+('2026-06-07', 95.50, 7, 2),
+('2026-06-08', 180.00, 8, 4),
+('2026-06-09', 65.25, 9, 3),
+('2026-06-10', 210.00, 10, 2),
+('2026-06-11', 140.00, 11, 1),
+('2026-06-12', 75.50, 12, 2),
+('2026-06-13', 290.00, 13, 3),
+('2026-06-14', 110.00, 14, 4),
+('2026-06-15', 165.30, 15, 2);
 
 
 INSERT INTO pedidosProdutos (id_pedido, id_produto, quantidade) VALUES 
