@@ -86,13 +86,28 @@ INSERT INTO clientes (nome_cliente, email,  telefone, endereco) VALUES
 INSERT INTO formaPagamento (nome) VALUES 
 ('Pix'), 
 ('Cartão de Crédito'),
+('Cartão de debito'),
 ('Dinheiro');
 
 
 INSERT INTO pedidos (data_pedido, id_cliente, id_forma_pagamento) VALUES 
 ('2026-11-05', 1, 1),
 ('2026-11-05', 2, 2),
-('2026-11-05', 3, 1);
+('2026-11-05', 3, 4),
+('2026-06-01', 1, 1),
+('2026-06-02', 2, 4),
+('2026-06-03', 3, 1),
+('2026-06-04', 4, 3),
+('2026-06-05', 5, 4),
+('2026-06-06', 6, 1),
+('2026-06-07', 7, 2),
+('2026-06-08', 8, 1),
+('2026-06-09', 9, 3),
+('2026-06-10', 10, 4),
+('2026-06-11', 11, 4),
+('2026-06-12', 12, 2),
+('2026-06-13', 13, 3),
+('2026-06-14', 14, 1);
 
 
 INSERT INTO pedidosProdutos (id_pedido, id_produto, quantidade) VALUES 

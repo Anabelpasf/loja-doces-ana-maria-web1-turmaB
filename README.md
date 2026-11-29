@@ -52,9 +52,16 @@ Exclusão do cliente pelo id, enviado por POST com confirmação antes de exclui
 Tratado o erro de clientes que possuem pedidos (chave estrangeira)
 Após excluir, continua na tela de clientes
 
-### Ordenação e paginação usamos IA para conseguir implementar ambos
+### Ordenação e paginação (usamos IA para conseguir implementar ambos)
 Ordenação ao clicar nos títulos das colunas (ID, Nome, Telefone, E-mail e Endereço)
 Alternância entre crescente e decrescente com seta indicando a ordem atual
 Paginação com 5 clientes por página e botões Anterior, Próxima e números das páginas
 Coluna e direção validadas com uma lista de valores permitidos, e LIMIT e OFFSET com parâmetros inteiros
 
+### CRUD de pedidos (pasta pedido/)
+Criada a pasta pedido com a listagem (pedido.php), o formulário (form.php) e a exclusão (excluir.php), no mesmo padrão dos clientes
+Listagem com ID, cliente, data, forma de pagamento e total do pedido, calculado pela soma dos itens
+Ordenação pelos títulos das colunas e paginação de 10 pedidos por página
+Cadastro e edição unificados, com select de clientes e de formas de pagamento preenchidos pelo banco
+Validação do cliente, da forma de pagamento e da data
+Exclusão do pedido junto com seus itens, usando transação para não deixar dados pela metade
