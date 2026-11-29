@@ -85,3 +85,30 @@ Ordenação pelos títulos das colunas e paginação de 10 pedidos por página
 Cadastro e edição unificados, com select de clientes e de formas de pagamento preenchidos pelo banco
 Validação do cliente, da forma de pagamento e da data
 Exclusão do pedido junto com seus itens, usando transação para não deixar dados pela metade
+
+### CRUD de fornecedores (pasta fornecedor/)
+Criada a tabela fornecedores no banco, com nome da empresa, CNPJ, telefone, e-mail, cidade e descrição do que o fornecedor vende
+Adicionados fornecedores de exemplo (chocolates, embalagens, laticínios, frutas, caixas e fitas, açúcar) no banco.sql
+Criada a pasta fornecedor com a listagem (fornecedor.php), o formulário (form.php) e a exclusão (excluir.php), no mesmo padrão dos outros módulos
+Utilizada a conexão com PDO (conexao.php), o layout padrão da pasta inclouds e prepared statements em todas as consultas
+
+### Listagem de fornecedores (fornecedor.php)
+Tabela com ID, empresa, CNPJ, telefone, e-mail, cidade e descrição
+Ordenação ao clicar nos títulos das colunas, alternando entre crescente e decrescente com seta indicando a ordem atual
+Paginação com 10 fornecedores por página e botões Anterior, Próxima e números das páginas
+Coluna e direção validadas com uma lista de valores permitidos
+Botões Cadastrar Novo Fornecedor, Editar e Excluir, com mensagem de sucesso ao salvar e aviso quando não é possível excluir
+
+### Cadastro e edição de fornecedores (form.php)
+Cadastro e edição unificados em um único formulário
+Com id na URL o formulário carrega os dados e faz UPDATE; sem id abre em branco e faz INSERT
+Validação do nome da empresa (obrigatório), do CNPJ (14 números, se informado) e do e-mail
+Campo de descrição para registrar o que o fornecedor vende
+
+### Exclusão de fornecedores (excluir.php)
+Exclusão do fornecedor pelo id, com confirmação antes de excluir
+Após excluir, continua na tela de fornecedores
+
+### Painel inicial (index.php)
+Corrigidos os contadores do resumo (pedidos, produtos, clientes e categorias) para usarem a conexão PDO e a tabela clientes
+Adicionado o acesso rápido para Fornecedores, com ícone de caminhão, no mesmo padrão visual rosa
