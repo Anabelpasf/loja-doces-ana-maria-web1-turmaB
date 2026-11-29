@@ -1,6 +1,6 @@
 
 <?php
-require_once "conexao.php";
+require_once "../conexao.php";
 
 $sql = "SELECT
             c.id_categoria,
@@ -17,7 +17,7 @@ $stmt->execute();
 
 $categorias = $stmt->fetchAll();
 
-include "inclouds/cabecalho.php";
+include "../inclouds/cabecalho.php";
 ?>
 
 <style>
@@ -60,7 +60,7 @@ include "inclouds/cabecalho.php";
             </p>
         </div>
 
-        <a href="cadastrar_categoria.php" class="btn botao-analu">
+        <a href="form_categoria.php" class="btn botao-analu">
             + Cadastrar categoria
         </a>
 
@@ -99,13 +99,13 @@ include "inclouds/cabecalho.php";
                                 <span class="badge rounded-pill"
                                 style="background-color: #fce4ec; color: #ad1457; border: 1px solid #f8bbd0;">
                                 <?= $categoria['quantidade_produtos'] ?> produtos
-                            </span>
+                                </span>
                             </td>
 
                             <td class="text-center">
 
                                 <a
-                                    href="editar_categoria.php?id=<?= h($categoria['id_categoria']) ?>"
+                                    href="form_categoria.php?id=<?= $categoria['id_categoria'] ?>"
                                     class="btn btn-sm btn-outline-primary"
                                 >
                                     Editar
@@ -114,7 +114,6 @@ include "inclouds/cabecalho.php";
                                 <a
                                     href="excluir_categoria.php?id=<?= h($categoria['id_categoria']) ?>"
                                     class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Tem certeza que deseja excluir esta categoria?')"
                                 >
                                     Excluir
                                 </a>
@@ -143,4 +142,4 @@ include "inclouds/cabecalho.php";
 
 </div>
 
-<?php include "inclouds/rodape.php"; ?>
+<?php include "../inclouds/rodape.php"; ?>

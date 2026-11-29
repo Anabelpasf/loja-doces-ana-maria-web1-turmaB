@@ -1,5 +1,8 @@
 
-<?php include "inclouds/cabecalho.php"; ?>
+<?php 
+require_once "conexao.php";
+require_once "inclouds/cabecalho.php";
+?>
 
 <style>
     .painel {

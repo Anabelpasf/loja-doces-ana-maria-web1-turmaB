@@ -25,7 +25,7 @@ Aplicados estilos personalizados com Bootstrap e CSS que é o que escolhemos de 
 Organizado o layout para facilitar a navegação pelo sistema
 
 ### Imagens dos produtos
-Temos asimagens dos doces na pasta fotos
+Temos as imagens dos doces na pasta fotos
 Imagens reservadas para utilização na página de produtos
 
 
@@ -48,6 +48,7 @@ Foi feito o CRUD dps produtos da Analu Doceria utilizando PHP, PDO, MySQL e Boot
 - 'cadastrar_produto.php'
 - 'editar_produto.php'
 - 'excluir_produto.php'
+<<<<<<< HEAD
 ## Atualizações do projeto da parte da Maria
 
 ### CRUD de clientes (pasta cliente/)
@@ -85,3 +86,33 @@ Ordenação pelos títulos das colunas e paginação de 10 pedidos por página
 Cadastro e edição unificados, com select de clientes e de formas de pagamento preenchidos pelo banco
 Validação do cliente, da forma de pagamento e da data
 Exclusão do pedido junto com seus itens, usando transação para não deixar dados pela metade
+=======
+
+## Atualizações do projeto
+
+### Organização dos arquivos e funcionalidades CRUD
+
+Foi realizada a reorganização da estrutura do projeto, separando os arquivos em pastas específicas para cada entidade do banco de dados (porque tava tudo espalhado kkk)
+
+**Produtos:**
+- 'produtos.php': listagem dos produtos (READ).
+- 'form_produto.php': cadastro e edição dos produtos (CREATE e UPDATE).
+- 'excluir_produto.php': exclusão dos produtos (DELETE).
+
+**Categorias:**
+- 'categorias.php': listagem das categorias (READ).
+- 'form_categoria.php': cadastro e edição das categorias (CREATE e UPDATE).
+- 'excluir_categoria.php': exclusão das categorias (DELETE).
+
+### Melhorias que eu ana fiz
+- Organização dos arquivos em pastas específicas certinhas
+- Unificação dos formulários de cadastro e edição (poruqe tinha feito separadomas agora estão juntos no form, como o prof ensinou)
+- Ajuste dos caminhos de conexão com o banco de dados e dos arquivos compartilhados
+- Implementação de páginas de confirmação antes da exclusão
+- Verificação de registros relacionados antes de permitir exclusões, respeitando as chaves estrangeiras lá do banco de dados
+
+### Próximas etapas pra Maria:
+Ver meu codigo pra se situar e ver se esta certo
+e o desenvolvimento e organização das funcionalidades de clientes, pedidos e formas de pagamento
+*Ainda preciso resolver os relatorios
+>>>>>>> 67a3729 (Organizei os  módulos e adicionei os relatórios)
