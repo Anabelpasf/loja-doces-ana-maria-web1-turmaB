@@ -1,5 +1,15 @@
+<?php 
+// Conexão com o banco (cria a variável $pdo)
+require_once "conexao.php";
 
-<?php include "inclouds/cabecalho.php"; ?>
+// Totais dos indicadores do painel
+$total_pedidos = $pdo->query("SELECT COUNT(*) FROM pedidos")->fetchColumn();
+$total_produtos = $pdo->query("SELECT COUNT(*) FROM produtos")->fetchColumn();
+$total_clientes = $pdo->query("SELECT COUNT(*) FROM clientes")->fetchColumn();
+$total_categorias = $pdo->query("SELECT COUNT(*) FROM categorias")->fetchColumn();
+
+include "inclouds/cabecalho.php"; 
+?>
 
 <style>
     .painel {
@@ -73,6 +83,7 @@
         padding: 9px 20px;
         text-decoration: none;
         display: inline-block;
+        margin-top: 10px;
     }
 
     .botao-painel:hover {
@@ -92,12 +103,12 @@
         </h2>
 
         <p class="mb-0">
-            Gerencie os produtos, clientes e pedidos
+            Gerencie os produtos, clientes, pedidos e fornecedores
             da Analu Doceria em um só lugar.
         </p>
     </section>
 
-    <!-- Indicadores -->
+    <!-- Indicadores (Resumo do Sistema) -->
     <section class="mb-5">
 
         <h3 class="titulo-card mb-3">
@@ -106,38 +117,40 @@
 
         <div class="row g-3">
 
-            <div class="col-md-4">
+            <div class="col-md-3 col-sm-6">
                 <div class="card-painel">
                     <div class="icone-painel">🛍️</div>
                     <h5 class="titulo-card">Pedidos</h5>
-                    <div class="numero-painel">—</div>
+                    <div class="numero-painel"><?php echo $total_pedidos; ?></div>
                     <p class="subtitulo mb-0">
                         Total de pedidos cadastrados
                     </p>
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3 col-sm-6">
                 <div class="card-painel">
                     <div class="icone-painel">🍰</div>
                     <h5 class="titulo-card">Produtos</h5>
-                    <div class="numero-painel">—</div>
+                    <div class="numero-painel"><?php echo $total_produtos; ?></div>
                     <p class="subtitulo mb-0">
                         Produtos cadastrados
                     </p>
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3 col-sm-6">
                 <div class="card-painel">
                     <div class="icone-painel">👥</div>
                     <h5 class="titulo-card">Clientes</h5>
-                    <div class="numero-painel">—</div>
+                    <div class="numero-painel"><?php echo $total_clientes; ?></div>
                     <p class="subtitulo mb-0">
                         Clientes cadastrados
                     </p>
                 </div>
             </div>
+
+           
 
         </div>
     </section>
@@ -211,9 +224,24 @@
                 </a>
             </div>
 
+            <!-- Novo Acesso Rápido para Fornecedores -->
             <div class="col-md-4 col-sm-6">
-                <a href="relatorios/relatorio_produto_por_pedido.php"
-                   class="atalho">
+                <a href="fornecedor/fornecedor.php" class="atalho">
+                    <div class="card-painel">
+                        <div class="icone-painel">🚚</div>
+                        <h5 class="titulo-card">Fornecedores</h5>
+                        <p class="subtitulo">
+                            Gerencie os fornecedores da loja.
+                        </p>
+                        <span class="botao-painel">
+                            Acessar
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <a href="relatorios/relatorio_produto_por_pedido.php" class="atalho">
                     <div class="card-painel">
                         <div class="icone-painel">📊</div>
                         <h5 class="titulo-card">Relatórios</h5>

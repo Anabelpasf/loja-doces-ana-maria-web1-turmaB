@@ -122,9 +122,12 @@
                         <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/cliente/cliente.php">Clientes</a>
                     </li>
 
-                    <li class="nav-item">
-                        
+                    <li class="nav-item"> 
                         <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/pedido/pedido.php">Pedidos</a>
+                    </li>
+
+                    <li class="nav-item"> 
+                        <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/fornecedor/fornecedor.php">Fornecedores</a>
                     </li>
 
                     <li class="nav-item">
