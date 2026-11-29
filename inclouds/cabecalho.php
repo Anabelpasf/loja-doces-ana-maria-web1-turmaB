@@ -123,7 +123,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="pedidos.php">Pedidos</a>
+                        <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/pedido/pedido.php">Pedidos</a>
                     </li>
 
                     <li class="nav-item">
