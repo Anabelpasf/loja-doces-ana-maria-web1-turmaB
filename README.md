@@ -2,16 +2,10 @@
 Vamos criar um sistema de uma loja de doces desenvolvido em PHP e MySQL e algumas novas funcionalidades extras :)
 
 
-<?php include "cabecalho.php"; ?>
+Usamos IA para
 
-<h2>Página inicial</h2>
-<p>Conteúdo da página.</p>
-
-<?php include "rodape.php"; ?>
-
-incluir icones no rodape
-ajustar visual com bootstrap rodape e cabecalho
-
+ajudar a montar rodapé e cabeçalho;
+usamos ia para ordenação, ao clicar em cima dod atributo que queremos ordenas
 
 
 ## Atualizações do projeto da parte da ana
@@ -54,3 +48,40 @@ Foi feito o CRUD dps produtos da Analu Doceria utilizando PHP, PDO, MySQL e Boot
 - 'cadastrar_produto.php'
 - 'editar_produto.php'
 - 'excluir_produto.php'
+## Atualizações do projeto da parte da Maria
+
+### CRUD de clientes (pasta cliente/)
+Criada a pasta cliente com os arquivos do CRUD da tabela clientes
+Aplicado o layout padrão com cabeçalho e rodapé da pasta inclouds
+Utilizados prepared statements em todas as consultas para evitar SQL Injection
+
+### Listagem de clientes (cliente.php)
+Criada a tabela com os clientes cadastrados
+Adicionados os botões Novo Cliente, Editar e Excluir
+Adicionada mensagem de sucesso ao salvar e aviso quando não é possível excluir
+
+### Cadastro e edição (form.php)
+Cadastro e edição unificados em um único formulário
+Com id na URL o formulário carrega os dados do cliente e faz UPDATE
+Sem id o formulário abre em branco e faz INSERT
+Adicionada validação do nome (obrigatório) e do e-mail
+Após salvar, volta para a lista de clientes
+
+### Exclusão (excluir.php)
+Exclusão do cliente pelo id, enviado por POST com confirmação antes de excluir
+Tratado o erro de clientes que possuem pedidos (chave estrangeira)
+Após excluir, continua na tela de clientes
+
+### Ordenação e paginação (usamos IA para conseguir implementar ambos)
+Ordenação ao clicar nos títulos das colunas (ID, Nome, Telefone, E-mail e Endereço)
+Alternância entre crescente e decrescente com seta indicando a ordem atual
+Paginação com 5 clientes por página e botões Anterior, Próxima e números das páginas
+Coluna e direção validadas com uma lista de valores permitidos, e LIMIT e OFFSET com parâmetros inteiros
+
+### CRUD de pedidos (pasta pedido/)
+Criada a pasta pedido com a listagem (pedido.php), o formulário (form.php) e a exclusão (excluir.php), no mesmo padrão dos clientes
+Listagem com ID, cliente, data, forma de pagamento e total do pedido, calculado pela soma dos itens
+Ordenação pelos títulos das colunas e paginação de 10 pedidos por página
+Cadastro e edição unificados, com select de clientes e de formas de pagamento preenchidos pelo banco
+Validação do cliente, da forma de pagamento e da data
+Exclusão do pedido junto com seus itens, usando transação para não deixar dados pela metade

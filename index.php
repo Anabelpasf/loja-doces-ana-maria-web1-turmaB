@@ -182,7 +182,7 @@
             </div>
 
             <div class="col-md-4 col-sm-6">
-                <a href="clientes.php" class="atalho">
+                <a href="cliente/cliente.php" class="atalho">
                     <div class="card-painel">
                         <div class="icone-painel">👤</div>
                         <h5 class="titulo-card">Clientes</h5>
@@ -197,7 +197,7 @@
             </div>
 
             <div class="col-md-4 col-sm-6">
-                <a href="pedidos.php" class="atalho">
+                <a href="pedido/pedido.php" class="atalho">
                     <div class="card-painel">
                         <div class="icone-painel">🛍️</div>
                         <h5 class="titulo-card">Pedidos</h5>
