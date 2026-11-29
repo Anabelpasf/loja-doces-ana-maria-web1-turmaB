@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/MariaLuiza
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -110,7 +106,8 @@
                 <ul class="navbar-nav text-center">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php">Início</a>
+                        <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/index.php">Início</a>
+                    
                     </li>
 
                     <li class="nav-item">
@@ -122,7 +119,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="clientes.php">Clientes</a>
+                        <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/cliente/cliente.php">Clientes</a>
                     </li>
 
                     <li class="nav-item">

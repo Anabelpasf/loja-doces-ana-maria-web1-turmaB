@@ -5,7 +5,7 @@ Vamos criar um sistema de uma loja de doces desenvolvido em PHP e MySQL e alguma
 Usamos IA para
 
 ajudar a montar rodapé e cabeçalho;
-
+usamos ia para ordenação, ao clicar em cima dod atributo que queremos ordenas
 
 
 ## Atualizações do projeto da parte da ana
@@ -27,3 +27,34 @@ Organizado o layout para facilitar a navegação pelo sistema
 ### Imagens dos produtos
 Temos asimagens dos doces na pasta fotos
 Imagens reservadas para utilização na página de produtos
+
+## Atualizações do projeto da parte da Maria
+
+### CRUD de clientes (pasta cliente/)
+Criada a pasta cliente com os arquivos do CRUD da tabela clientes
+Aplicado o layout padrão com cabeçalho e rodapé da pasta inclouds
+Utilizados prepared statements em todas as consultas para evitar SQL Injection
+
+### Listagem de clientes (cliente.php)
+Criada a tabela com os clientes cadastrados
+Adicionados os botões Novo Cliente, Editar e Excluir
+Adicionada mensagem de sucesso ao salvar e aviso quando não é possível excluir
+
+### Cadastro e edição (form.php)
+Cadastro e edição unificados em um único formulário
+Com id na URL o formulário carrega os dados do cliente e faz UPDATE
+Sem id o formulário abre em branco e faz INSERT
+Adicionada validação do nome (obrigatório) e do e-mail
+Após salvar, volta para a lista de clientes
+
+### Exclusão (excluir.php)
+Exclusão do cliente pelo id, enviado por POST com confirmação antes de excluir
+Tratado o erro de clientes que possuem pedidos (chave estrangeira)
+Após excluir, continua na tela de clientes
+
+### Ordenação e paginação usamos IA para conseguir implementar ambos
+Ordenação ao clicar nos títulos das colunas (ID, Nome, Telefone, E-mail e Endereço)
+Alternância entre crescente e decrescente com seta indicando a ordem atual
+Paginação com 5 clientes por página e botões Anterior, Próxima e números das páginas
+Coluna e direção validadas com uma lista de valores permitidos, e LIMIT e OFFSET com parâmetros inteiros
+

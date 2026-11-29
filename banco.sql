@@ -1,3 +1,4 @@
+drop database doceanalu_db;
 CREATE DATABASE IF NOT EXISTS doceanalu_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE doceanalu_db;
 
@@ -62,10 +63,25 @@ INSERT INTO produtos (nome, preco, foto, id_categoria) VALUES
 ('Brigadeiro de Leite Ninho', 4.00, 'ninho.jpg', 3);
 
 
-INSERT INTO clientes (nome_cliente, telefone, email, endereco) VALUES 
-('Maria Luiza', '41999998888', 'maria@email.com', 'Rua das Flores, 123'),
-('João Pedro Mota', '41988887777', 'joao.pedro@email.com', 'Av. Central, 456'),
-('Anabel', '41977776666', 'anabel@email.com', 'Rua XV de Novembro, 789');
+INSERT INTO clientes (nome_cliente, email,  telefone, endereco) VALUES 
+('Maria Luiza', 'maria@email.com', '41999998888', 'Rua das Flores, 123'),
+('João Pedro Mota', 'joao.pedro@email.com',  '41988887777', 'Av. Central, 456'),
+('Anabel', 'anabel@email.com', '41977776666', 'Rua XV de Novembro, 789'),
+('Ana Silva', 'ana.silva@email.com', '(11) 98765-4321', 'Rua das Flores, 123'),
+('Bruno Santos', 'bruno.santos@email.com', '(11) 91234-5678', 'Av. Paulista, 1000'),
+('Carla Oliveira', 'carla.oliveira@email.com', '(21) 99887-7665', 'Rua Copacabana, 456'),
+('Daniel Souza', 'daniel.souza@email.com', '(31) 98711-2233', 'Rua da Bahia, 789'),
+('Eduarda Lima', 'eduarda.lima@email.com', '(41) 97655-4433', 'Av. Batel, 550'),
+('Felipe Costa', 'felipe.costa@email.com', '(51) 96544-3322', 'Rua da Praia, 321'),
+('Gabriela Rocha', 'gabriela.rocha@email.com', '(61) 95433-2211', 'SQS 204 Bloco A, 12'),
+('Lucas Mendes', 'lucas.mendes@email.com', '(71) 94322-1100', 'Av. Oceânica, 890'),
+('Mariana Dias', 'mariana.dias@email.com', '(81) 93211-0099', 'Rua do Sol, 45'),
+('Nicolas Martins', 'nicolas.martins@email.com', '(31) 92100-9988', 'Av. Afonso Pena, 1500'),
+('Patrícia Ramos', 'patricia.ramos@email.com', '(11) 91099-8877', 'Rua Augusta, 500'),
+('Rafael Ribeiro', 'rafael.ribeiro@email.com', '(21) 90988-7766', 'Av. Rio Branco, 200'),
+('Sabrina Castro', 'sabrina.castro@email.com', '(41) 89877-6655', 'Rua XV de Novembro, 100'),
+('Thiago Moreira', 'thiago.moreira@email.com', '(51) 88766-5544', 'Av. Ipiranga, 3000'),
+('Vanessa Cardoso', 'vanessa.cardoso@email.com', '(61) 87655-4433', 'CLN 308 Bloco B, 20');
 
 INSERT INTO formaPagamento (nome) VALUES 
 ('Pix'), 
