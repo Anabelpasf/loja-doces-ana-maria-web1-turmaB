@@ -1,5 +1,18 @@
+
+<?php
+if (!defined('BASE_URL')) {
+    $pastaProjeto = str_replace('\\', '/', realpath(__DIR__ . "/.."));
+    $pastaServidor = str_replace('\\', '/', realpath($_SERVER["DOCUMENT_ROOT"]));
+
+    $caminhoProjeto = str_replace($pastaServidor, '', $pastaProjeto);
+
+    define('BASE_URL', rtrim($caminhoProjeto, '/') . '/');
+}
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +26,7 @@
           crossorigin="anonymous">
 
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>estilo.css">
 
     <style>
         body {
@@ -74,7 +87,9 @@
 <body>
 
 <header>
+
     <div class="topo-analu">
+
         <div class="enfeite-analu">🍓 ✿ 🍓</div>
 
         <h1 class="marca-analu">Analu Doceria</h1>
@@ -84,9 +99,11 @@
         </p>
 
         <div class="enfeite-analu">♡ 🍓 ♡</div>
+
     </div>
 
     <nav class="navbar navbar-expand-lg menu-analu">
+
         <div class="container justify-content-center">
 
             <button class="navbar-toggler"
@@ -98,6 +115,7 @@
                     aria-label="Abrir menu">
 
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
             <div class="collapse navbar-collapse justify-content-center"
@@ -106,20 +124,33 @@
                 <ul class="navbar-nav text-center">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/index.php">Início</a>
-                    
+                        <a class="nav-link" href="<?= BASE_URL ?>index.php">
+                            Início
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="produtos.php">Produtos</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>produtos/produtos.php">
+                            Produtos
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="categorias.php">Categorias</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>categorias/categorias.php">
+                            Categorias
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/cliente/cliente.php">Clientes</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>clientes/clientes.php">
+                            Clientes
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= BASE_URL ?>pedidos/pedidos.php">
+                            Pedidos
+                        </a>
                     </li>
 
                     <li class="nav-item"> 
@@ -131,13 +162,19 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="Relatorio.php">Relatórios</a>
+                        <a class="nav-link" href="<?= BASE_URL ?>relatorios/relatorios.php">
+                            Relatórios
+                        </a>
                     </li>
 
                 </ul>
+
             </div>
+
         </div>
+
     </nav>
+
 </header>
 
 <main class="container py-4">

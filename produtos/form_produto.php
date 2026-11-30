@@ -1,77 +1,124 @@
 
 <?php
-require_once "conexao.php";
+require_once "../conexao.php";
 
 $erro = "";
 
+// Verifica se estamos editando ou cadastrando
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
-if (!$id) {
-    header("Location: produtos.php");
-    exit;
-}
+$editando = false;
+$produto = [
+    "nome" => "",
+    "preco" => "",
+    "foto" => "",
+    "id_categoria" => ""
+];
 
-$sql = "SELECT * FROM produtos WHERE id_produto = :id";
-$stmt = $pdo->prepare($sql);
-$stmt->execute([":id" => $id]);
+// Se recebeu um ID, busca o produto
+if ($id) {
 
-$produto = $stmt->fetch();
+    $sql = "SELECT * FROM produtos WHERE id_produto = :id";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([":id" => $id]);
 
-if (!$produto) {
-    header("Location: produtos.php");
-    exit;
-}
+    $produtoBanco = $stmt->fetch();
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-    $nome = trim($_POST["nome"]);
-    $preco = str_replace(",", ".", $_POST["preco"]);
-    $foto = trim($_POST["foto"]);
-    $id_categoria = filter_input(INPUT_POST, "id_categoria", FILTER_VALIDATE_INT);
-
-    if ($nome == "" || $preco == "" || !$id_categoria) {
-        $erro = "Preencha todos os campos obrigatórios.";
-    } elseif (!is_numeric($preco) || $preco <= 0) {
-        $erro = "Informe um preço válido.";
-    } else {
-
-        $sql = "UPDATE produtos
-                SET nome = :nome,
-                    preco = :preco,
-                    foto = :foto,
-                    id_categoria = :id_categoria
-                WHERE id_produto = :id";
-
-        $stmt = $pdo->prepare($sql);
-
-        $stmt->execute([
-            ":nome" => $nome,
-            ":preco" => $preco,
-            ":foto" => $foto,
-            ":id_categoria" => $id_categoria,
-            ":id" => $id
-        ]);
-
+    if (!$produtoBanco) {
         header("Location: produtos.php");
         exit;
     }
 
+    $produto = $produtoBanco;
+    $editando = true;
+
+} elseif (isset($_GET["id"])) {
+    header("Location: produtos.php");
+    exit;
+}
+
+// Processa o formulário
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $nome = trim($_POST["nome"] ?? "");
+    $preco = str_replace(",", ".", trim($_POST["preco"] ?? ""));
+    $foto = trim($_POST["foto"] ?? "");
+    $id_categoria = filter_input(INPUT_POST, "id_categoria", FILTER_VALIDATE_INT);
+
+    if ($nome == "" || $preco == "" || !$id_categoria) {
+        $erro = "Preencha todos os campos obrigatórios.";
+
+    } elseif (!is_numeric($preco) || $preco <= 0) {
+        $erro = "Informe um preço válido.";
+
+    } else {
+
+        // Verifica se a categoria existe
+        $stmt = $pdo->prepare(
+            "SELECT COUNT(*) FROM categorias WHERE id_categoria = :id"
+        );
+        $stmt->execute([":id" => $id_categoria]);
+
+        if ($stmt->fetchColumn() == 0) {
+            $erro = "Selecione uma categoria válida.";
+
+        } else {
+
+            if ($editando) {
+
+                $sql = "UPDATE produtos
+                        SET nome = :nome,
+                            preco = :preco,
+                            foto = :foto,
+                            id_categoria = :id_categoria
+                        WHERE id_produto = :id";
+
+            } else {
+
+                $sql = "INSERT INTO produtos
+                        (nome, preco, foto, id_categoria)
+                        VALUES
+                        (:nome, :preco, :foto, :id_categoria)";
+            }
+
+            $stmt = $pdo->prepare($sql);
+
+            $dados = [
+                ":nome" => $nome,
+                ":preco" => $preco,
+                ":foto" => $foto,
+                ":id_categoria" => $id_categoria
+            ];
+
+            if ($editando) {
+                $dados[":id"] = $id;
+            }
+
+            $stmt->execute($dados);
+
+            header("Location: produtos.php");
+            exit;
+        }
+    }
+
+    // Mantém os dados preenchidos caso exista erro
     $produto["nome"] = $nome;
     $produto["preco"] = $preco;
     $produto["foto"] = $foto;
     $produto["id_categoria"] = $id_categoria;
 }
 
+// Busca as categorias
 $sql = "SELECT * FROM categorias ORDER BY nome";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $categorias = $stmt->fetchAll();
 
-include "inclouds/cabecalho.php";
+include "../inclouds/cabecalho.php";
 ?>
 
 <style>
-    .titulo-editar {
+    .titulo-cadastro {
         color: #c94f83;
         font-weight: bold;
     }
@@ -109,9 +156,14 @@ include "inclouds/cabecalho.php";
 <div class="container">
 
     <div class="mb-4">
-        <h2 class="titulo-editar">🍓 Editar produto</h2>
+        <h2 class="titulo-cadastro">
+            🍓 <?= $editando ? "Editar produto" : "Cadastrar produto" ?>
+        </h2>
+
         <p class="text-muted">
-            Atualize as informações do produto selecionado.
+            <?= $editando
+                ? "Atualize as informações do produto selecionado."
+                : "Adicione um novo doce ao catálogo da Analu Doceria." ?>
         </p>
     </div>
 
@@ -127,6 +179,7 @@ include "inclouds/cabecalho.php";
 
             <div class="mb-3">
                 <label for="nome" class="form-label">Nome do produto *</label>
+
                 <input
                     type="text"
                     name="nome"
@@ -140,11 +193,13 @@ include "inclouds/cabecalho.php";
 
             <div class="mb-3">
                 <label for="preco" class="form-label">Preço (R$) *</label>
+
                 <input
                     type="text"
                     name="preco"
                     id="preco"
                     class="form-control"
+                    placeholder="Ex.: 15,00"
                     value="<?= h($produto['preco']) ?>"
                     required
                 >
@@ -152,13 +207,16 @@ include "inclouds/cabecalho.php";
 
             <div class="mb-3">
                 <label for="foto" class="form-label">Nome da foto</label>
+
                 <input
                     type="text"
                     name="foto"
                     id="foto"
                     class="form-control"
+                    placeholder="Ex.: bolo_laranja.jpg"
                     value="<?= h($produto['foto'] ?? '') ?>"
                 >
+
                 <small class="text-muted">
                     Informe o nome de um arquivo que esteja na pasta fotos.
                 </small>
@@ -190,7 +248,7 @@ include "inclouds/cabecalho.php";
             </div>
 
             <button type="submit" class="btn botao-analu">
-                Salvar alterações
+                <?= $editando ? "Salvar alterações" : "Cadastrar produto" ?>
             </button>
 
             <a href="produtos.php" class="btn btn-outline-secondary">
@@ -203,4 +261,4 @@ include "inclouds/cabecalho.php";
 
 </div>
 
-<?php include "inclouds/rodape.php"; ?>
+<?php include "../inclouds/rodape.php"; ?>

@@ -1,6 +1,6 @@
 
 <?php
-require_once "conexao.php";
+require_once "../conexao.php";
 
 $sql = "SELECT produtos.*, categorias.nome AS categoria
         FROM produtos
@@ -13,7 +13,7 @@ $stmt->execute();
 
 $produtos = $stmt->fetchAll();
 
-include "inclouds/cabecalho.php";
+include "../inclouds/cabecalho.php";
 ?>
 
 <style>
@@ -62,7 +62,7 @@ include "inclouds/cabecalho.php";
             </p>
         </div>
 
-        <a href="cadastrar_produto.php" class="btn botao-analu">
+        <a href="form_produto.php" class="btn botao-analu">
             + Cadastrar produto
         </a>
     </div>
@@ -91,7 +91,7 @@ include "inclouds/cabecalho.php";
                             <td>
                                 <?php if (!empty($produto['foto'])): ?>
                                     <img
-                                        src="fotos/<?= h($produto['foto']) ?>"
+                                        src="../fotos/<?= h($produto['foto']) ?>"
                                         alt="<?= h($produto['nome']) ?>"
                                         class="foto-produto"
                                     >
@@ -100,31 +100,22 @@ include "inclouds/cabecalho.php";
                                 <?php endif; ?>
                             </td>
 
-                            <td>
-                                <?= h($produto['nome']) ?>
-                            </td>
+                            <td><?= h($produto['nome']) ?></td>
 
-                            <td>
-                                <?= dinheiro($produto['preco']) ?>
-                            </td>
+                            <td><?= dinheiro($produto['preco']) ?></td>
 
-                            <td>
-                                <?= h($produto['categoria']) ?>
-                            </td>
+                            <td><?= h($produto['categoria']) ?></td>
 
                             <td class="text-center">
 
                                 <a
-                                    href="editar_produto.php?id=<?= $produto['id_produto'] ?>"
+                                    href="form_produto.php?id=<?= $produto['id_produto'] ?>"
                                     class="btn btn-sm btn-outline-primary"
                                 >
                                     Editar
                                 </a>
 
-                                <a
-                                    href="excluir_produto.php?id=<?= $produto['id_produto'] ?>"
-                                    class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Tem certeza que deseja excluir este produto?')"
+                                <a href="excluir_produto.php?id=<?= $produto['id_produto'] ?>"
                                 >
                                     Excluir
                                 </a>
@@ -152,4 +143,4 @@ include "inclouds/cabecalho.php";
 
 </div>
 
-<?php include "inclouds/rodape.php"; ?>
+<?php include "../inclouds/rodape.php"; ?>

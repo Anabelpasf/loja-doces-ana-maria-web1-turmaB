@@ -25,7 +25,7 @@ Aplicados estilos personalizados com Bootstrap e CSS que é o que escolhemos de 
 Organizado o layout para facilitar a navegação pelo sistema
 
 ### Imagens dos produtos
-Temos asimagens dos doces na pasta fotos
+Temos as imagens dos doces na pasta fotos
 Imagens reservadas para utilização na página de produtos
 
 
@@ -112,3 +112,34 @@ Após excluir, continua na tela de fornecedores
 ### Painel inicial (index.php)
 Corrigidos os contadores do resumo (pedidos, produtos, clientes e categorias) para usarem a conexão PDO e a tabela clientes
 Adicionado o acesso rápido para Fornecedores, com ícone de caminhão, no mesmo padrão visual rosa
+
+## Atualizações do projeto
+
+### Organização dos arquivos e funcionalidades CRUD
+
+Foi realizada a reorganização da estrutura do projeto, separando os arquivos em pastas específicas para cada entidade do banco de dados (porque tava tudo espalhado kkk)
+
+**Produtos:**
+- 'produtos.php': listagem dos produtos (READ).
+- 'form_produto.php': cadastro e edição dos produtos (CREATE e UPDATE).
+- 'excluir_produto.php': exclusão dos produtos (DELETE).
+
+**Categorias:**
+- 'categorias.php': listagem das categorias (READ).
+- 'form_categoria.php': cadastro e edição das categorias (CREATE e UPDATE).
+- 'excluir_categoria.php': exclusão das categorias (DELETE).
+
+### Melhorias que eu ana fiz
+- Organização dos arquivos em pastas específicas certinhas
+- Unificação dos formulários de cadastro e edição (poruqe tinha feito separadomas agora estão juntos no form, como o prof ensinou)
+- Ajuste dos caminhos de conexão com o banco de dados e dos arquivos compartilhados
+- Implementação de páginas de confirmação antes da exclusão
+- Verificação de registros relacionados antes de permitir exclusões, respeitando as chaves estrangeiras lá do banco de dados
+
+### Próximas etapas pra Maria:
+Ver meu codigo pra se situar e ver se esta certo
+e o desenvolvimento e organização das funcionalidades de clientes, pedidos e formas de pagamento
+*Ainda preciso resolver os relatorios
+
+
+
