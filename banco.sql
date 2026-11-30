@@ -48,6 +48,15 @@ CREATE TABLE pedidosProdutos (
     FOREIGN KEY (id_produto) REFERENCES produtos(id_produto)
 );
 
+CREATE TABLE fornecedores (
+    id_fornecedor INT AUTO_INCREMENT PRIMARY KEY,
+    nome_empresa VARCHAR(150) NOT NULL,
+    cnpj VARCHAR(18) not null,
+    telefone VARCHAR(20) not null,
+    email VARCHAR(100),
+    cidade VARCHAR(100),
+    descricao TEXT
+);
 
 INSERT INTO categorias (nome) VALUES 
 ('Bolos Caseiros e Gelados'), 
@@ -125,6 +134,14 @@ INSERT INTO pedidos (data_pedido, valor_pedido, id_cliente, id_forma_pagamento) 
 ('2026-06-13', 290.00, 13, 3),
 ('2026-06-14', 110.00, 14, 4),
 ('2026-06-15', 165.30, 15, 2);
+
+INSERT INTO fornecedores (nome_empresa, cnpj, telefone, email, cidade, descricao) VALUES
+('Chocolates Serra Doce', '12.345.678/0001-90', '(41) 3333-1001', 'vendas@serradoce.com.br', 'Curitiba', 'Chocolate em barra, granulado e cobertura para brigadeiros e bolos'),
+('Embalagens Bela Festa', '23.456.789/0001-01', '(41) 3333-2002', 'contato@belafesta.com.br', 'São José dos Pinhais', 'Forminhas, caixas para docinhos e sacolas personalizadas'),
+('Laticínios Campo Verde', '34.567.890/0001-12', '(42) 3222-3003', 'pedidos@campoverde.com.br', 'Ponta Grossa', 'Leite condensado, creme de leite e leite em pó'),
+('Frutas do Vale', '45.678.901/0001-23', '(41) 3444-4004', 'comercial@frutasdovale.com.br', 'Colombo', 'Morangos, laranjas e maracujá frescos'),
+('Caixas e Fitas Presente', '56.789.012/0001-34', '(41) 3555-5005', 'atendimento@caixasefitas.com.br', 'Araucária', 'Caixas para bolos, fitas e laços decorativos'),
+('Açúcar e Cia Distribuidora', '67.890.123/0001-45', '(41) 3666-6006', 'vendas@acucarecia.com.br', 'Curitiba', 'Açúcar, farinha, fermento e outros ingredientes secos');
 
 
 INSERT INTO pedidosProdutos (id_pedido, id_produto, quantidade) VALUES 

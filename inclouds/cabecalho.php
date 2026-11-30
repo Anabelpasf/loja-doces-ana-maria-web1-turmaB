@@ -153,10 +153,12 @@ if (!defined('BASE_URL')) {
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= BASE_URL ?>formas_pagamento/formas_pagamento.php">
-                            Formas de Pagamento
-                        </a>
+                    <li class="nav-item"> 
+                        <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/pedido/pedido.php">Pedidos</a>
+                    </li>
+
+                    <li class="nav-item"> 
+                        <a class="nav-link" href="/loja-doces-ana-maria-web1-turmaB/fornecedor/fornecedor.php">Fornecedores</a>
                     </li>
 
                     <li class="nav-item">
