@@ -142,14 +142,8 @@ if (!defined('BASE_URL')) {
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= BASE_URL ?>clientes/clientes.php">
+                        <a class="nav-link" href="<?= BASE_URL ?>cliente/cliente.php">
                             Clientes
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= BASE_URL ?>pedidos/pedidos.php">
-                            Pedidos
                         </a>
                     </li>
 
