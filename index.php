@@ -165,7 +165,7 @@ include "inclouds/cabecalho.php";
         <div class="row g-3">
 
             <div class="col-md-4 col-sm-6">
-                <a href="produtos.php" class="atalho">
+                <a href="produtos/produtos.php" class="atalho">
                     <div class="card-painel">
                         <div class="icone-painel">🍓</div>
                         <h5 class="titulo-card">Produtos</h5>
@@ -180,7 +180,7 @@ include "inclouds/cabecalho.php";
             </div>
 
             <div class="col-md-4 col-sm-6">
-                <a href="categorias.php" class="atalho">
+                <a href="categorias/categorias.php" class="atalho">
                     <div class="card-painel">
                         <div class="icone-painel">🧁</div>
                         <h5 class="titulo-card">Categorias</h5>
@@ -241,7 +241,7 @@ include "inclouds/cabecalho.php";
             </div>
 
             <div class="col-md-4 col-sm-6">
-                <a href="relatorios/relatorio_produto_por_pedido.php" class="atalho">
+                <a href="relatorios/relatorios.php" class="atalho">
                     <div class="card-painel">
                         <div class="icone-painel">📊</div>
                         <h5 class="titulo-card">Relatórios</h5>
